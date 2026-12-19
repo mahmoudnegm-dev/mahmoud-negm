@@ -505,7 +505,7 @@
            keys in this file — this file is public.
            ------------------------------------------------------------ */
         var EMAIL_CONFIG = {
-            serviceId: "service_7id22c8",
+            serviceId: "service_1s3hz3p",
             templateId: "template_din5e95",
             publicKey: "QDJfboXBljO5dFA7P",
             recipient: "mahmoud.mohammed.24117@gmail.com"
