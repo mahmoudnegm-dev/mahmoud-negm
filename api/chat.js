@@ -43,8 +43,8 @@ var GROQ_URL = "https://api.groq.com/openai/v1/chat/completions";
 var LIMITS = {
     maxMessageChars: 1000,
     maxBodyBytes: 16000,
-    maxHistory: 6,
-    maxTokens: 700,
+    maxHistory: 10,
+    maxTokens: 350,
     timeoutMs: 20000,
     rateWindowMs: 60000,
     rateMax: 12
@@ -108,7 +108,15 @@ function toDocs() {
         "projects", "project", "work", "built", "build", "portfolio", "apps", "application", "demo"
     ];
     (knowledge.projects || []).forEach(function (p) {
-        push("project:" + p.id, "Projects", "#projects", projectKeys,
+        /* The project's own name is the strongest signal there is: someone
+           typing "Z.STORE" or "القبطان" must reach that project directly. */
+        var nameKeys = projectKeys.concat(
+            String(p.title || "").toLowerCase()
+                .replace(/[^\p{L}\p{N}\s]/gu, " ")
+                .split(/\s+/)
+                .filter(function (t) { return t.length > 1; })
+        );
+        push("project:" + p.id, "Projects", "#projects", nameKeys,
             "Project: " + JSON.stringify(p));
     });
 
@@ -137,6 +145,31 @@ function toDocs() {
 }
 
 var DOCS = toDocs();
+
+/* A compact always-on summary. Retrieval can miss a phrasing, and when it
+   does the assistant used to answer "I don't have that" about things it
+   plainly has. The overview travels with every request so the model always
+   knows who Mahmoud is and what exists, and retrieval only adds detail. */
+function buildOverview() {
+    var parts = [];
+    parts.push("PROFILE: " + JSON.stringify(knowledge.profile));
+    if (knowledge.education) parts.push("EDUCATION: " + JSON.stringify(knowledge.education));
+    if (knowledge.services) parts.push("SERVICES: " + JSON.stringify(knowledge.services));
+    if (knowledge.contact) parts.push("CONTACT: " + JSON.stringify(knowledge.contact));
+    parts.push("PROJECTS: " + (knowledge.projects || []).map(function (p) {
+        return p.title + " (" + (p.year || "") + ", " + (p.role || "Developer") + ") — " +
+            (p.description || p.summary || "") + " | tech: " + (p.tech || []).join(", ") +
+            " | live: " + (p.live || "-") + " | code: " + (p.source || "-");
+    }).join(" || "));
+    parts.push("CERTIFICATES (" + (knowledge.certificates || []).length + "): " +
+        (knowledge.certificates || []).map(function (c) {
+            return c.title + " — " + c.organization + " (" + c.date + ")";
+        }).join(" | "));
+    if (knowledge.achievements) parts.push("ACHIEVEMENTS: " + JSON.stringify(knowledge.achievements));
+    return parts.join("\n");
+}
+
+var OVERVIEW = buildOverview();
 
 /* ---------- bilingual query expansion ----------
    The knowledge base is written in English. Arabic questions are
@@ -398,8 +431,10 @@ module.exports = async function handler(req, res) {
         { role: "system", content: SYSTEM_PROMPT },
         {
             role: "system",
-            content: "VERIFIED PORTFOLIO KNOWLEDGE (the only source of facts):\n" + context +
-                "\n\nAnswer only from this knowledge. If the question is about Mahmoud but this knowledge does not cover it, set status to \"unknown\". If the question is unrelated to Mahmoud and his portfolio, set status to \"offtopic\"."
+            content: "VERIFIED PORTFOLIO KNOWLEDGE (the only source of facts).\n\n" +
+                "=== ALWAYS-AVAILABLE SUMMARY ===\n" + OVERVIEW +
+                (context ? "\n\n=== DETAIL FOR THIS QUESTION ===\n" + context : "") +
+                "\n\nUse the summary when the detail block is thin: if the summary already answers the question, answer it. Only say the detail is missing when neither block covers it."
         }
     ].concat(history).concat([{ role: "user", content: message }]);
 
@@ -416,7 +451,7 @@ module.exports = async function handler(req, res) {
             body: JSON.stringify({
                 model: model,
                 messages: messages,
-                temperature: 0.4,
+                temperature: 0.7,
                 max_tokens: LIMITS.maxTokens,
                 response_format: { type: "json_object" }
             }),
