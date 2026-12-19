@@ -505,9 +505,9 @@
            keys in this file — this file is public.
            ------------------------------------------------------------ */
         var EMAIL_CONFIG = {
-            serviceId: "service_7id22c8",
-            templateId: "template_din5e95",
-            publicKey: "QDJfboXBljO5dFA7P",
+            serviceId: "service_1s3hz3p",
+            templateId: "template_6p71kkd",
+            publicKey: "kD1eWqFL4nx6JnjFo",
             recipient: "mahmoud.mohammed.24117@gmail.com"
         };
 
@@ -673,14 +673,18 @@
                 return;
             }
 
+            var submittedAt = formatTimestamp(new Date());
+            var subjectValue = fieldValue(form.elements.subject);
             var payload = {
                 name: fieldValue(form.elements.name),
                 email: fieldValue(form.elements.email),
-                subject: fieldValue(form.elements.subject),
+                subject: subjectValue,
+                title: subjectValue,
+                time: submittedAt,
                 message: clean(form.elements.message.value, 5000),
                 reply_to: fieldValue(form.elements.email),
                 to_email: EMAIL_CONFIG.recipient,
-                submitted_at: formatTimestamp(new Date()),
+                submitted_at: submittedAt,
                 page_url: window.location.href
             };
 
