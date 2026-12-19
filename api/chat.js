@@ -44,10 +44,10 @@ var LIMITS = {
     maxMessageChars: 1000,
     maxBodyBytes: 16000,
     maxHistory: 10,
-    maxTokens: 350,
+    maxTokens: 600,
     timeoutMs: 20000,
     rateWindowMs: 60000,
-    rateMax: 12
+    rateMax: 20
 };
 
 /* ---------- best-effort, per-instance rate limiting ---------- */
@@ -327,7 +327,25 @@ function parseModelReply(content) {
     var status = typeof obj.status === "string" ? obj.status.trim().toLowerCase() : "";
     var reply = typeof obj.reply === "string" ? obj.reply.trim() : "";
 
-    if (!VALID_MODES[status] || !reply) return null;
+    if (!VALID_MODES[status] || !reply) {
+        /* Salvage a reply that was cut off mid-string (token limit): keep the
+           text the visitor can actually read instead of failing the turn. */
+        var cut = raw.match(/"reply"\s*:\s*"([\s\S]*)$/);
+        if (cut && cut[1]) {
+            var salvaged = cut[1]
+                .replace(/\\n/g, "\n")
+                .replace(/\\"/g, '"')
+                .replace(/\\u([0-9a-fA-F]{4})/g, function (m, h) {
+                    return String.fromCharCode(parseInt(h, 16));
+                })
+                .replace(/",?\s*\}?\s*$/, "")
+                .trim();
+            if (salvaged) {
+                return { status: VALID_MODES[status] ? status : "ai", reply: salvaged };
+            }
+        }
+        return null;
+    }
     return { status: status, reply: reply };
 }
 
@@ -434,7 +452,10 @@ module.exports = async function handler(req, res) {
             content: "VERIFIED PORTFOLIO KNOWLEDGE (the only source of facts).\n\n" +
                 "=== ALWAYS-AVAILABLE SUMMARY ===\n" + OVERVIEW +
                 (context ? "\n\n=== DETAIL FOR THIS QUESTION ===\n" + context : "") +
-                "\n\nUse the summary when the detail block is thin: if the summary already answers the question, answer it. Only say the detail is missing when neither block covers it."
+                "\n\nUse the summary when the detail block is thin: if the summary already answers the question, answer it. Only say the detail is missing when neither block covers it." +
+                (typeof body.lang === "string" && body.lang.toLowerCase().indexOf("ar") === 0
+                    ? "\n\nThe visitor is writing in ARABIC. Reply in Egyptian Arabic."
+                    : "")
         }
     ].concat(history).concat([{ role: "user", content: message }]);
 
