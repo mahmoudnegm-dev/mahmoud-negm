@@ -1,0 +1,593 @@
+{
+  "meta": {
+    "owner": "Mahmoud Mohamed Negm",
+    "brand": "NegmTech",
+    "siteUrl": "https://mahmoudnegm.vercel.app/",
+    "source": "Extracted from index.html (visible page content only).",
+    "languages": [
+      "en",
+      "ar"
+    ],
+    "lastUpdated": "2026-12-19"
+  },
+  "profile": {
+    "professionalName": "Mahmoud Mohamed Negm",
+    "aliases": [
+      "Mahmoud Negm",
+      "Mahmoud Mohamed",
+      "NegmTech"
+    ],
+    "title": "Full-Stack Web Developer",
+    "location": "Egypt",
+    "languages": [
+      "Arabic",
+      "English"
+    ],
+    "availability": "Open to opportunities (freelance work, internships and full-time roles).",
+    "biography": "Mahmoud Mohamed Negm — also known professionally as Mahmoud Negm — is a Web Programming student at WE School of Applied Technology and an aspiring Full-Stack Web Developer from Egypt. He builds his work under his personal developer brand, NegmTech. What started as curiosity about how the web works turned into a craft: he enjoys taking an idea from a rough sketch to a shipped, working product.",
+    "technicalInterests": [
+      "Full-Stack Web Development",
+      "Artificial Intelligence and AI-assisted features",
+      "Software Engineering"
+    ],
+    "professionalDirection": "Building complete, responsive web applications — from modern front-end interfaces to back-end systems, databases and API integrations — and integrating AI in useful, practical ways.",
+    "careerGoals": [
+      "Work as a full-stack web developer",
+      "Build modern websites that integrate AI in practical ways",
+      "Keep up with modern technologies and software engineering practices"
+    ]
+  },
+  "skills": [
+    {
+      "name": "HTML5",
+      "category": "Front-end",
+      "description": "Semantic, accessible page structure for web interfaces.",
+      "relatedProjects": [
+        "Z.STORE",
+        "Al-Qoptan Learning Platform"
+      ]
+    },
+    {
+      "name": "CSS3",
+      "category": "Front-end",
+      "description": "Responsive layouts, modern styling and smooth hover effects.",
+      "relatedProjects": [
+        "Z.STORE",
+        "Al-Qoptan Learning Platform"
+      ]
+    },
+    {
+      "name": "JavaScript",
+      "category": "Front-end",
+      "description": "Interactive, dynamic behaviour on the client side.",
+      "relatedProjects": [
+        "Z.STORE",
+        "Al-Qoptan Learning Platform"
+      ]
+    },
+    {
+      "name": "Bootstrap",
+      "category": "Front-end",
+      "description": "Fast, responsive UI development using the Bootstrap framework.",
+      "relatedProjects": [
+        "Al-Qoptan Learning Platform"
+      ]
+    },
+    {
+      "name": "React",
+      "category": "Front-end",
+      "description": "Component-based user interfaces.",
+      "relatedProjects": [
+        "Z.STORE"
+      ]
+    },
+    {
+      "name": "TypeScript",
+      "category": "Front-end",
+      "description": "Typed JavaScript for more maintainable front-end code.",
+      "relatedProjects": []
+    },
+    {
+      "name": "PHP",
+      "category": "Back-end",
+      "description": "Server-side web development.",
+      "relatedProjects": [
+        "Al-Qoptan Learning Platform"
+      ]
+    },
+    {
+      "name": "Laravel",
+      "category": "Back-end",
+      "description": "Building structured back-ends and applications with the Laravel framework.",
+      "relatedProjects": [
+        "Al-Qoptan Learning Platform"
+      ]
+    },
+    {
+      "name": "MySQL",
+      "category": "Database",
+      "description": "Designing data models and working with relational databases.",
+      "relatedProjects": [
+        "Z.STORE"
+      ]
+    },
+    {
+      "name": "RESTful APIs",
+      "category": "Back-end / Integration",
+      "description": "Designing predictable REST APIs that stay maintainable as a project grows.",
+      "relatedProjects": [
+        "Z.STORE",
+        "Smart Traveller AI"
+      ]
+    },
+    {
+      "name": "JSON",
+      "category": "Data",
+      "description": "Working with JSON as a data-exchange format.",
+      "relatedProjects": [
+        "Z.STORE",
+        "Smart Traveller AI"
+      ]
+    },
+    {
+      "name": "Postman",
+      "category": "Tooling",
+      "description": "Testing and working with APIs.",
+      "relatedProjects": [
+        "Z.STORE"
+      ]
+    },
+    {
+      "name": "Git",
+      "category": "Tooling",
+      "description": "Version control for tracking and managing code changes.",
+      "relatedProjects": []
+    },
+    {
+      "name": "GitHub",
+      "category": "Tooling",
+      "description": "Hosting repositories and collaborating on code.",
+      "relatedProjects": [
+        "Z.STORE",
+        "Al-Qoptan Learning Platform",
+        "Smart Traveller AI"
+      ]
+    },
+    {
+      "name": "Python",
+      "category": "Back-end",
+      "description": "Used in the Smart Traveller AI project.",
+      "relatedProjects": [
+        "Smart Traveller AI"
+      ]
+    },
+    {
+      "name": "Flask",
+      "category": "Back-end",
+      "description": "Python web framework used in the Smart Traveller AI project.",
+      "relatedProjects": [
+        "Smart Traveller AI"
+      ]
+    }
+  ],
+  "services": [
+    {
+      "title": "Full-Stack Web Development",
+      "badge": "Core Service",
+      "description": "Building complete, responsive web applications, from modern frontend interfaces to backend systems, databases, and API integrations.",
+      "technologies": [
+        "PHP",
+        "Laravel",
+        "MySQL",
+        "React",
+        "TypeScript",
+        "JavaScript",
+        "HTML",
+        "CSS",
+        "Bootstrap"
+      ]
+    },
+    {
+      "title": "AI & Smart Solutions",
+      "description": "Integrating AI-powered features and smart services into websites and applications using APIs to create more intelligent and useful user experiences.",
+      "technologies": [
+        "AI APIs"
+      ]
+    },
+    {
+      "title": "Workflow Automation & API Integration",
+      "description": "Automating repetitive tasks, improving digital workflows, and connecting different platforms and services through API integrations.",
+      "technologies": [
+        "REST APIs"
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "id": "zstore",
+      "name": "Z.STORE",
+      "role": "Developer",
+      "year": "2026",
+      "overview": "A store management system for mobile and electronics shops: a customer storefront, a point of sale, IMEI-level inventory, invoices, repairs, warranty checks, supplier balances, expenses, reports, roles and backups, on a React front end with an Express API and MySQL.",
+      "purpose": "Run a phone shop as a real business: stock movements, serial-level inventory, credit sales and profit tracked inside database transactions.",
+      "mainFeatures": [
+        "Customer storefront: brands, categories, search and filters, product pages with colour variants, cart and checkout",
+        "Point of sale: search by name, barcode or IMEI, partial payment, printed invoice",
+        "Inventory: live stock, low-stock alerts, adjustments, movement history and IMEI tracking per device",
+        "Invoices with paid, credit and void states; partial returns that restock and keep the original invoice",
+        "Repairs with a status workflow and public tracking, plus warranty checks by IMEI",
+        "Customers, suppliers, purchases, expenses, profit reports, roles and an activity log",
+        "13 end-to-end API tests over HTTP"
+      ],
+      "technologies": [
+        "React",
+        "Node.js",
+        "Express",
+        "MySQL",
+        "REST API"
+      ],
+      "status": "Live",
+      "liveDemo": "https://zstore-wine.vercel.app",
+      "source": "https://github.com/mahmoudnegm-dev/zstore",
+      "images": [
+        {
+          "path": "assets/projects/zstore.jpg",
+          "description": "Z.STORE storefront interface",
+          "purpose": "Project preview"
+        }
+      ],
+      "section": "#projects"
+    },
+    {
+      "id": "al-qoptan",
+      "name": "Al-Qoptan Learning Platform",
+      "role": "Developer",
+      "year": "2026",
+      "overview": "A Laravel learning platform for a social-studies teacher: a public site for students, a student account that tracks progress, assignments and quizzes, and a separate teacher dashboard for managing all content.",
+      "purpose": "Give a teacher one place to publish lessons and follow each student's progress.",
+      "mainFeatures": [
+        "Public site: home, grades and stages, courses, lesson pages, video library, packages, about, FAQ and contact",
+        "Student account: completion percentage, continue-where-you-left-off, lesson video and resources, assignments with grades, timed quizzes with instant correction",
+        "Teacher dashboard: grades, units, courses, lessons, resources, videos, packages, students, subscriptions, assignments, quizzes, announcements, bookings and site settings",
+        "Arabic RTL interface with a hand-written design system, no CSS framework",
+        "49 PHPUnit tests (205 assertions)"
+      ],
+      "technologies": [
+        "PHP",
+        "Laravel 13",
+        "Blade",
+        "SQLite",
+        "JavaScript",
+        "GSAP"
+      ],
+      "status": "Live",
+      "liveDemo": "https://alqobtan-academy.infinityfreeapp.com",
+      "source": "https://github.com/mahmoudnegm-dev/al-qoptan-learning-platform",
+      "images": [
+        {
+          "path": "assets/projects/al-qoptan.jpg",
+          "description": "Al-Qoptan Learning Platform interface",
+          "purpose": "Project preview"
+        }
+      ],
+      "section": "#projects"
+    },
+    {
+      "id": "smart-traveller-ai",
+      "name": "Smart Traveller AI",
+      "role": "Founder & Developer",
+      "year": "2026",
+      "overview": "An AI travel platform for Egypt: an AI trip planner that builds an itinerary and a budget, smart search across destinations and places, and a full community with accounts, posts, stories, private groups and messaging, backed by a Flask + MongoDB API.",
+      "purpose": "Make planning a trip in Egypt simpler by putting itineraries, budgets and place information in one guided experience.",
+      "mainFeatures": [
+        "AI trip planner: destination, dates and budget in, a day-by-day itinerary out",
+        "Smart search across destinations and places, with opening hours and ticket prices",
+        "Community: accounts and profiles, follows, posts with photos, comments, reactions, stories and highlights",
+        "Private groups and direct or group messaging with replies, forwards and delivery status",
+        "Notifications, competitions, games, leaderboard and points",
+        "Safety desk and a full admin dashboard for accounts, reports, content and site settings"
+      ],
+      "technologies": [
+        "Python",
+        "Flask",
+        "MongoDB",
+        "REST API",
+        "JavaScript",
+        "HTML",
+        "CSS"
+      ],
+      "status": "Live",
+      "liveDemo": "https://smart-ai.runasp.net/",
+      "source": "https://github.com/mahmoudnegm-dev/traveller",
+      "images": [
+        {
+          "path": "assets/projects/smart-traveller-ai.jpg",
+          "description": "Smart Traveller AI interface",
+          "purpose": "Project preview"
+        }
+      ],
+      "section": "#projects"
+    }
+  ],
+  "smartTravellerAI": {
+    "name": "Smart Traveller AI",
+    "role": "Founder & Developer",
+    "vision": "An AI travel platform for Egypt: an AI trip planner, smart search across places, and a community where travellers share trips and plan together.",
+    "problem": "Trip planning, place information and traveller discussion are spread across many sources; Smart Traveller AI puts the itinerary, the budget, verified place data and a community in one place.",
+    "capabilities": [
+      "AI trip planner that turns a destination, dates and budget into a day-by-day itinerary",
+      "Smart search across destinations and places with opening hours and ticket prices",
+      "Community with accounts, profiles, follows, posts, stories, private groups and messaging",
+      "Notifications, competitions, games, leaderboard and points",
+      "Safety desk and an admin dashboard for accounts, reports, content and site settings"
+    ],
+    "technicalStack": [
+      "Python",
+      "Flask",
+      "MongoDB Atlas",
+      "REST API",
+      "JavaScript",
+      "HTML",
+      "CSS"
+    ],
+    "aiIntegration": "AI-assisted trip planning and search served through a Flask API, with the tourism dataset and the community kept in separate collections.",
+    "status": "Live.",
+    "documentedAchievements": [
+      "Featured as a project in the NegmTech portfolio."
+    ],
+    "liveWebsite": "https://smart-ai.runasp.net/",
+    "source": "https://github.com/mahmoudnegm-dev/traveller",
+    "section": "#projects",
+    "note": "Only verified information is provided. Planned, unreleased or unverified features are not described as completed."
+  },
+  "certificates": [
+    {
+      "title": "Introduction to Git and GitHub",
+      "organization": "Google · Coursera",
+      "date": "Nov 2026",
+      "subject": "Version control with Git and collaboration on GitHub.",
+      "relatedSkills": [
+        "Git",
+        "GitHub"
+      ],
+      "verify": "https://coursera.org/verify/EK6ND2NGULBW",
+      "image": "assets/certificates/cert-01-git-and-github.jpg"
+    },
+    {
+      "title": "Object-Oriented Design",
+      "organization": "University of Alberta · Coursera",
+      "date": "Nov 2026",
+      "subject": "Object-oriented design principles.",
+      "relatedSkills": [
+        "Software Engineering"
+      ],
+      "verify": "https://coursera.org/verify/OTF23ZG6ETZ1",
+      "image": "assets/certificates/cert-02-object-oriented-design.jpg"
+    },
+    {
+      "title": "Introduction to Software Engineering",
+      "organization": "IBM · Coursera",
+      "date": "Oct 2026",
+      "subject": "Software engineering fundamentals.",
+      "relatedSkills": [
+        "Software Engineering"
+      ],
+      "verify": "https://coursera.org/verify/STA2JTBENFWU",
+      "image": "assets/certificates/cert-03-introduction-to-software-engineering.jpg"
+    },
+    {
+      "title": "Web Development Fundamentals",
+      "organization": "IBM SkillsBuild",
+      "date": "May 2026",
+      "subject": "Fundamentals of web development.",
+      "relatedSkills": [
+        "HTML5",
+        "CSS3",
+        "JavaScript"
+      ],
+      "verify": "https://www.credly.com/badges/e225f225-165c-4afd-a456-f3f662263171",
+      "image": "assets/certificates/cert-04-web-development-fundamentals.jpg"
+    },
+    {
+      "title": "ICS 2026 — Qualification Round",
+      "organization": "International Computer Science Competition",
+      "date": "Jul 2026",
+      "subject": "Participation certificate for the qualification round of the International Computer Science Competition, edition of 2026.",
+      "relatedSkills": [
+        "Computer Science"
+      ],
+      "image": "assets/certificates/cert-05-ics-2026-qualification.jpg"
+    },
+    {
+      "title": "Global Logic & Reasoning Competition 2026",
+      "organization": "Global Logic and Reasoning Competition",
+      "date": "Sep 2026",
+      "subject": "Participation certificate for the qualification round of the Global Logic and Reasoning Competition, edition of 2026.",
+      "relatedSkills": [
+        "Computer Science",
+        "Logical Reasoning"
+      ],
+      "image": "assets/certificates/cert-06-ics-2026.jpg"
+    },
+    {
+      "title": "Web Master - Full Stack",
+      "organization": "IT Share",
+      "date": "Nov 2024 - Jun 2025",
+      "subject": "Full-stack web development programme.",
+      "relatedSkills": [
+        "Full-Stack Web Development"
+      ],
+      "image": "assets/certificates/cert-07-scan.jpg"
+    },
+    {
+      "title": "Frontend Development Basics - Level Course",
+      "organization": "Egyptian Council for Training & Development",
+      "date": "Apr - Jun 2024",
+      "subject": "Frontend development basics training programme.",
+      "relatedSkills": [
+        "HTML5",
+        "CSS3"
+      ],
+      "image": "assets/certificates/cert-08-scan.jpg"
+    },
+    {
+      "title": "Front-End Developer",
+      "organization": "ECST (Egyptian Center for Science and Technology)",
+      "date": "2024",
+      "subject": "Front-end development course covering HTML, CSS, React, JavaScript and Bootstrap.",
+      "relatedSkills": [
+        "HTML5",
+        "CSS3",
+        "JavaScript",
+        "React",
+        "Bootstrap"
+      ],
+      "image": "assets/certificates/cert-09-scan.jpg"
+    },
+    {
+      "title": "Front-End Web Development",
+      "organization": "Digital Pathways for Employment (IECC)",
+      "date": "Feb - May 2024",
+      "subject": "Front-end web development training track.",
+      "relatedSkills": [
+        "HTML5",
+        "CSS3",
+        "JavaScript"
+      ],
+      "image": "assets/certificates/cert-10-scan.jpg"
+    },
+    {
+      "title": "Skill-Up: AI & Business",
+      "organization": "Microsoft Egypt & Ministry of Youth and Sports",
+      "date": "Aug 2025",
+      "subject": "Event on AI and business.",
+      "relatedSkills": [
+        "Artificial Intelligence"
+      ],
+      "image": "assets/certificates/cert-11-scan.jpg"
+    },
+    {
+      "title": "HerWILL AI Workshop",
+      "organization": "HerWILL & AI4OPT",
+      "date": "2026",
+      "subject": "AI workshop participation.",
+      "relatedSkills": [
+        "Artificial Intelligence"
+      ],
+      "image": "assets/certificates/cert-12-scan.jpg"
+    },
+    {
+      "title": "One Million Prompters",
+      "organization": "Dubai Centre for AI · Dubai Future Foundation",
+      "subject": "Certificate of completion for the One Million Prompters initiative on prompt engineering for AI systems.",
+      "relatedSkills": [
+        "Prompt Engineering",
+        "Artificial Intelligence"
+      ],
+      "image": "assets/certificates/cert-13-scan.jpg"
+    },
+    {
+      "title": "Digital Egypt Cups Initiative (DECI - Level 2), Batch 4",
+      "organization": "Ministry of Communications and Information Technology (Egypt) · Digital Egypt Cubs · iSchool",
+      "date": "Sep 2026",
+      "subject": "Certificate of completion for the Digital Egypt Cups Initiative (DECI - Level 2), Batch (4) — a scholarship programme sponsored by Egypt's Ministry of Communications and Information Technology, powered by Digital Egypt Cubs and managed by iSchool.",
+      "relatedSkills": [],
+      "image": "assets/certificates/deci-level2-2026.jpg"
+    }
+  ],
+  "achievements": {
+    "summary": "Competitions, events and milestones from Mahmoud's journey so far. The portfolio presents these as a photo gallery.",
+    "competitions": [
+      {
+        "name": "ICS 2026 (International Computer Science Competition)",
+        "detail": "Participation certificate for the qualification round, issued 20 July 2026.",
+        "date": "2026",
+        "relatedCertificateImages": [
+          "assets/certificates/cert-05-ics-2026-qualification.jpg"
+        ]
+      },
+      {
+        "name": "Global Logic & Reasoning Competition 2026",
+        "detail": "Participation certificate for the qualification round, issued 21 September 2026.",
+        "date": "2026",
+        "relatedCertificateImages": [
+          "assets/certificates/cert-06-ics-2026.jpg"
+        ]
+      }
+    ],
+    "gallery": [
+      "assets/achievements/ach-01.jpg",
+      "assets/achievements/ach-02.jpg",
+      "assets/achievements/ach-03.jpg",
+      "assets/achievements/ach-04.jpg",
+      "assets/achievements/ach-05.jpg",
+      "assets/achievements/ach-06.jpg",
+      "assets/achievements/ach-07.jpg",
+      "assets/achievements/ach-08.jpg",
+      "assets/achievements/ach-09.jpg"
+    ],
+    "note": "The gallery images are presented as visual milestones in the portfolio; no additional written details are documented on the site."
+  },
+  "education": {
+    "institution": "WE School for Applied Technology",
+    "period": "2024 — 2027",
+    "track": "Programming & Web Development Track",
+    "description": "Studying software engineering fundamentals, web technologies and applied computer science — including object-oriented programming, databases, REST API design and modern web development practices, applied to real shipped projects.",
+    "section": "#education"
+  },
+  "navigation": [
+    {
+      "label": "Home",
+      "anchor": "#home"
+    },
+    {
+      "label": "About",
+      "anchor": "#about"
+    },
+    {
+      "label": "Skills",
+      "anchor": "#skills"
+    },
+    {
+      "label": "Services",
+      "anchor": "#services"
+    },
+    {
+      "label": "Projects",
+      "anchor": "#projects"
+    },
+    {
+      "label": "Education",
+      "anchor": "#education"
+    },
+    {
+      "label": "Certificates",
+      "anchor": "#certificates"
+    },
+    {
+      "label": "Achievements",
+      "anchor": "#achievements"
+    },
+    {
+      "label": "Contact",
+      "anchor": "#contact"
+    }
+  ],
+  "contact": {
+    "email": "mahmoud.mohammed.24117@gmail.com",
+    "phone": "+20 100 582 4568",
+    "whatsapp": "https://wa.me/201005824568",
+    "github": "https://github.com/mahmoudnegm-dev",
+    "linkedin": "https://www.linkedin.com/in/mahmoud-mohamed-841476434",
+    "facebook": "https://www.facebook.com/mahmoud.negm.tech",
+    "portfolio": "https://mahmoudnegm.vercel.app/",
+    "section": "#contact"
+  },
+  "unverified": [
+    "Proficiency levels for each technology",
+    "Employment history",
+    "Client relationships or partnerships",
+    "Revenue, funding, user numbers or performance statistics",
+    "Written details for the achievement gallery images"
+  ]
+}

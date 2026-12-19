@@ -1,0 +1,43 @@
+# robots.txt — https://mahmoudnegm.vercel.app/
+# NegmTech — Mahmoud Mohamed Negm, Full-Stack Web Developer
+
+# ---------- Search engines (indexing) ----------
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: *
+Allow: /
+Allow: /assets/
+Allow: /images/
+Allow: /css/
+Allow: /js/
+Disallow: /api/
+
+# ---------- AI answer engines (search + citations) ----------
+# OAI-SearchBot powers ChatGPT Search results and citations.
+User-agent: OAI-SearchBot
+Allow: /
+
+# ---------- AI training crawlers (kept separate on purpose) ----------
+# GPTBot is OpenAI's training crawler, not a search crawler.
+# Change to "Disallow: /" if you do not want your content used for training.
+User-agent: GPTBot
+Allow: /
+
+# ---------- Other major AI crawlers ----------
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+Sitemap: https://mahmoudnegm.vercel.app/sitemap.xml

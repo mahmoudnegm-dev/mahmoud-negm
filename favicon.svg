@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img"
+    aria-label="NegmTech">
+    <defs>
+        <linearGradient id="nt-bg" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#151f38" />
+            <stop offset="1" stop-color="#070b14" />
+        </linearGradient>
+        <linearGradient id="nt-metal" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#ffffff" />
+            <stop offset=".42" stop-color="#d3e2ff" />
+            <stop offset=".62" stop-color="#7fa9f5" />
+            <stop offset="1" stop-color="#eaf2ff" />
+        </linearGradient>
+        <linearGradient id="nt-blue" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#60a5fa" />
+            <stop offset="1" stop-color="#2563eb" />
+        </linearGradient>
+        <radialGradient id="nt-halo" cx=".5" cy=".26" r=".82">
+            <stop offset="0" stop-color="#3b82f6" stop-opacity=".40" />
+            <stop offset="1" stop-color="#3b82f6" stop-opacity="0" />
+        </radialGradient>
+    </defs>
+
+    <rect width="64" height="64" rx="14" fill="url(#nt-bg)" />
+    <rect width="64" height="64" rx="14" fill="url(#nt-halo)" />
+    <rect x=".75" y=".75" width="62.5" height="62.5" rx="13.25" fill="none" stroke="#3b82f6"
+        stroke-opacity=".30" stroke-width="1.5" />
+
+    <text x="32" y="42" text-anchor="middle" font-family="'JetBrains Mono', Consolas, monospace"
+        font-size="25" font-weight="700">
+        <tspan fill="url(#nt-metal)">&lt;</tspan><tspan fill="url(#nt-blue)">/</tspan><tspan
+            fill="url(#nt-metal)">&gt;</tspan>
+    </text>
+</svg>

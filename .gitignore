@@ -1,0 +1,23 @@
+# OS and editor
+.DS_Store
+Thumbs.db
+*.swp
+
+# Dependencies
+node_modules/
+package-lock.json
+
+# Local env and secrets
+.env
+.env.*
+!.env.example
+
+# Vercel
+.vercel/
+
+# Logs
+*.log
+npm-debug.log*
+
+# Local QA output
+.screenshots/

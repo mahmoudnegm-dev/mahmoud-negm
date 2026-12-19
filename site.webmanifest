@@ -1,0 +1,19 @@
+{
+  "name": "NegmTech — Mahmoud Negm, Full-Stack Web Developer",
+  "short_name": "NegmTech",
+  "description": "Portfolio of Mahmoud Mohamed Negm (NegmTech) — Full-Stack Web Developer from Egypt building modern web applications with PHP, Laravel, MySQL, JavaScript, React and RESTful APIs.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#0d6efd",
+  "lang": "en",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
