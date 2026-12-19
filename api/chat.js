@@ -88,21 +88,21 @@ function toDocs() {
     push("profile", "Profile", "#about", [
         "profile", "background", "bio", "biography", "introduce", "introduction",
         "identity", "summary", "overview", "mahmoud", "negm", "negmtech", "developer", "engineer"
-    ], "Profile: " + JSON.stringify(knowledge.profile));
+    ], "Profile:\n" + profileText());
 
     push("education", "Education", "#education", [
         "education", "school", "university", "study", "student", "learning", "learn",
         "college", "academic", "track"
-    ], "Education: " + JSON.stringify(knowledge.education));
+    ], "Education:\n" + educationText());
 
     push("services", "Services", "#services", [
         "services", "service", "offer", "freelance", "provide", "available", "hire"
-    ], "Services: " + JSON.stringify(knowledge.services));
+    ], "Services:\n" + servicesText());
 
     push("skills", "Skills", "#skills", [
         "skills", "skill", "technology", "technical", "tech", "stack", "toolkit", "tools",
         "languages", "frameworks", "programming"
-    ], "Skills: " + JSON.stringify(knowledge.skills));
+    ], "Skills:\n" + skillsText());
 
     var projectKeys = [
         "projects", "project", "work", "built", "build", "portfolio", "apps", "application", "demo"
@@ -111,37 +111,111 @@ function toDocs() {
         /* The project's own name is the strongest signal there is: someone
            typing "Z.STORE" or "القبطان" must reach that project directly. */
         var nameKeys = projectKeys.concat(
-            String(p.title || "").toLowerCase()
+            String(p.name || "").toLowerCase()
                 .replace(/[^\p{L}\p{N}\s]/gu, " ")
                 .split(/\s+/)
                 .filter(function (t) { return t.length > 1; })
         );
         push("project:" + p.id, "Projects", "#projects", nameKeys,
-            "Project: " + JSON.stringify(p));
+            "Project:\n" + [p.name, (p.year || ""), (p.role || "Developer")].join(" | ") + "\nOverview: " + clip(p.overview, 320) + "\nPurpose: " + clip(p.purpose, 140) + "\nFeatures: " + (p.mainFeatures || []).join("; ") + "\nTech: " + (p.technologies || []).join(", ") + "\nStatus: " + (p.status || "") + "\nLive: " + (p.liveDemo || "-") + "\nCode: " + (p.source || "-"));
     });
 
     var smartKeys = [
         "smart", "traveller", "traveler", "travel", "trip", "tourism", "tourist", "voyage"
     ];
     push("smart-traveller-ai", "Smart Traveller AI", "#projects", smartKeys,
-        "Smart Traveller AI: " + JSON.stringify(knowledge.smartTravellerAI));
+        "Smart Traveller AI:\n" + JSON.stringify(knowledge.smartTravellerAI).slice(0, 900));
 
     push("certificates", "Certificates", "#certificates", [
         "certificates", "certificate", "certification", "credentials", "courses", "course",
         "certs", "ics"
-    ], "Certificates: " + JSON.stringify(knowledge.certificates));
+    ], "Certificates:\n" + certificatesText());
 
     push("achievements", "Achievements", "#achievements", [
         "achievements", "achievement", "awards", "award", "competition", "milestone",
         "ics", "ranking", "gallery"
-    ], "Achievements: " + JSON.stringify(knowledge.achievements));
+    ], "Achievements:\n" + achievementsText());
 
     push("contact", "Contact", "#contact", [
         "contact", "email", "mail", "phone", "whatsapp", "linkedin", "github", "facebook",
         "reach", "connect", "social"
-    ], "Contact: " + JSON.stringify(knowledge.contact));
+    ], "Contact:\n" + contactText());
 
     return docs;
+}
+
+
+/* ---------- compact rendering ----------
+   The Groq free tier rate-limits on tokens per minute, so every request has
+   to stay small. These render the knowledge base as short plain text instead
+   of JSON dumps: same facts, a fraction of the tokens. */
+function clip(text, max) {
+    var t = String(text || "").replace(/\s+/g, " ").trim();
+    return t.length > max ? t.slice(0, max - 1).trim() + "…" : t;
+}
+
+function profileText() {
+    var p = knowledge.profile || {};
+    return "Name: " + (p.professionalName || "Mahmoud Mohamed Negm") +
+        " | Title: " + (p.title || "") +
+        " | Location: " + (p.location || "") +
+        " | Availability: " + (p.availability || "") +
+        "\nBio: " + clip(p.biography, 300) +
+        "\nDirection: " + clip(p.professionalDirection, 170) +
+        "\nGoals: " + clip(p.careerGoals, 150);
+}
+
+function educationText() {
+    var e = knowledge.education || {};
+    return (e.institution || "") + " — " + (e.track || "") + " (" + (e.period || "") + ")" +
+        "\n" + clip(e.description, 200);
+}
+
+function servicesText() {
+    return (knowledge.services || []).map(function (x) {
+        return x.title + ": " + clip(x.description, 120) +
+            (x.technologies ? " [" + x.technologies.slice(0, 6).join(", ") + "]" : "");
+    }).join("\n");
+}
+
+function skillsText() {
+    var byCat = {};
+    (knowledge.skills || []).forEach(function (sk) {
+        var c = sk.category || "Other";
+        (byCat[c] = byCat[c] || []).push(sk.name);
+    });
+    return Object.keys(byCat).map(function (c) {
+        return c + ": " + byCat[c].join(", ");
+    }).join("\n");
+}
+
+function projectsText() {
+    return (knowledge.projects || []).map(function (p) {
+        return p.name + " (" + (p.year || "") + ", " + (p.role || "Developer") + "): " +
+            clip(p.overview, 200) +
+            " | tech: " + (p.technologies || []).slice(0, 6).join(", ") +
+            " | live: " + (p.liveDemo || "-") + " | code: " + (p.source || "-");
+    }).join("\n");
+}
+
+function certificatesText() {
+    return (knowledge.certificates || []).map(function (c) {
+        return c.title + " — " + clip(c.organization, 70) + " (" + c.date + ")";
+    }).join("\n");
+}
+
+function achievementsText() {
+    var a = knowledge.achievements || {};
+    var comps = (a.competitions || []).map(function (x) {
+        return clip(x.name, 90) + ": " + clip(x.detail, 110);
+    });
+    return (a.summary ? clip(a.summary, 160) + "\n" : "") + comps.join("\n");
+}
+
+function contactText() {
+    var c = knowledge.contact || {};
+    return "Email: " + c.email + " | Phone: " + c.phone + " | WhatsApp: " + c.whatsapp +
+        " | GitHub: " + c.github + " | LinkedIn: " + c.linkedin + " | Facebook: " + c.facebook;
 }
 
 var DOCS = toDocs();
@@ -151,22 +225,15 @@ var DOCS = toDocs();
    plainly has. The overview travels with every request so the model always
    knows who Mahmoud is and what exists, and retrieval only adds detail. */
 function buildOverview() {
-    var parts = [];
-    parts.push("PROFILE: " + JSON.stringify(knowledge.profile));
-    if (knowledge.education) parts.push("EDUCATION: " + JSON.stringify(knowledge.education));
-    if (knowledge.services) parts.push("SERVICES: " + JSON.stringify(knowledge.services));
-    if (knowledge.contact) parts.push("CONTACT: " + JSON.stringify(knowledge.contact));
-    parts.push("PROJECTS: " + (knowledge.projects || []).map(function (p) {
-        return p.title + " (" + (p.year || "") + ", " + (p.role || "Developer") + ") — " +
-            (p.description || p.summary || "") + " | tech: " + (p.tech || []).join(", ") +
-            " | live: " + (p.live || "-") + " | code: " + (p.source || "-");
-    }).join(" || "));
-    parts.push("CERTIFICATES (" + (knowledge.certificates || []).length + "): " +
-        (knowledge.certificates || []).map(function (c) {
-            return c.title + " — " + c.organization + " (" + c.date + ")";
-        }).join(" | "));
-    if (knowledge.achievements) parts.push("ACHIEVEMENTS: " + JSON.stringify(knowledge.achievements));
-    return parts.join("\n");
+    /* Kept deliberately small: the always-on block only carries what a visitor
+       asks about most. Skills, education, services and achievements arrive
+       through retrieval when the question is actually about them. */
+    return [
+        "PROFILE: " + profileText(),
+        "PROJECTS:\n" + projectsText(),
+        "CERTIFICATES (" + (knowledge.certificates || []).length + "):\n" + certificatesText(),
+        "CONTACT: " + contactText()
+    ].join("\n\n");
 }
 
 var OVERVIEW = buildOverview();
@@ -480,7 +547,27 @@ module.exports = async function handler(req, res) {
         });
 
         if (upstream.status === 429) {
-            return send(res, 429, { error: "The assistant is busy right now. Please try again shortly." });
+            /* Groq throttles per minute. One short retry turns most of these
+               into a normal answer instead of an error the visitor sees. */
+            await new Promise(function (r) { setTimeout(r, 1200); });
+            upstream = await fetch(GROQ_URL, {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    Authorization: "Bearer " + apiKey
+                },
+                body: JSON.stringify({
+                    model: model,
+                    messages: messages,
+                    temperature: 0.7,
+                    max_tokens: LIMITS.maxTokens,
+                    response_format: { type: "json_object" }
+                }),
+                signal: controller.signal
+            });
+            if (!upstream.ok) {
+                return send(res, 429, { error: "The assistant is busy right now. Please try again shortly." });
+            }
         }
         if (!upstream.ok) {
             return send(res, 502, { error: "The assistant is temporarily unavailable." });
