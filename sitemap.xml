@@ -2,24 +2,24 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
     <url>
-        <loc>https://mahmoudnegm.vercel.app/</loc>
+        <loc>https://mahmoud-negm.vercel.app/</loc>
         <lastmod>2026-12-19</lastmod>
         <changefreq>monthly</changefreq>
         <priority>1.0</priority>
         <image:image>
-            <image:loc>https://mahmoudnegm.vercel.app/images/profile.jpeg</image:loc>
+            <image:loc>https://mahmoud-negm.vercel.app/images/profile.jpeg</image:loc>
             <image:title>Mahmoud Mohamed Negm — Full-Stack Web Developer</image:title>
         </image:image>
         <image:image>
-            <image:loc>https://mahmoudnegm.vercel.app/assets/projects/zstore.jpg</image:loc>
+            <image:loc>https://mahmoud-negm.vercel.app/assets/projects/zstore.jpg</image:loc>
             <image:title>Z.STORE — store management system for mobile shops</image:title>
         </image:image>
         <image:image>
-            <image:loc>https://mahmoudnegm.vercel.app/assets/projects/al-qoptan.jpg</image:loc>
+            <image:loc>https://mahmoud-negm.vercel.app/assets/projects/al-qoptan.jpg</image:loc>
             <image:title>Al-Qoptan Learning Platform</image:title>
         </image:image>
         <image:image>
-            <image:loc>https://mahmoudnegm.vercel.app/assets/projects/smart-traveller-ai.jpg</image:loc>
+            <image:loc>https://mahmoud-negm.vercel.app/assets/projects/smart-traveller-ai.jpg</image:loc>
             <image:title>Smart Traveller AI</image:title>
         </image:image>
     </url>

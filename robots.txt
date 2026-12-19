@@ -1,4 +1,4 @@
-# robots.txt — https://mahmoudnegm.vercel.app/
+# robots.txt — https://mahmoud-negm.vercel.app/
 # NegmTech — Mahmoud Mohamed Negm, Full-Stack Web Developer
 
 # ---------- Search engines (indexing) ----------
@@ -40,4 +40,4 @@ Allow: /
 User-agent: Applebot-Extended
 Allow: /
 
-Sitemap: https://mahmoudnegm.vercel.app/sitemap.xml
+Sitemap: https://mahmoud-negm.vercel.app/sitemap.xml

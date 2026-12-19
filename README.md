@@ -6,7 +6,7 @@ It presents his projects, technical skills, certificates and contact details, an
 
 ## Live site
 
-Deployed on Vercel. The address is added here once the first deployment is done.
+**https://mahmoud-negm.vercel.app** — deployed on Vercel (production).
 
 ## Tech
 
